@@ -38,8 +38,10 @@ marc2jsonl < swb-tit.mrc | fix_mrc_id.py | esbulk -server http://localhost:9200 
 
 ### 2. Mappen und Einspielen der Normdaten
 
-Tools:	esmarc.py aus dem processing-ordner der https://github.com/slub/slub-lod-elasticsearch-tools
-	https://github.com/miku/esbulk
+Tools:	
+* [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / processing / [esmarc.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/esmarc.py)
+* [esbulk](https://github.com/miku/esbulk)
+
 ```
 esmarc.py -server http://localhost:9200/swb-aut/mrc
 ```
@@ -49,7 +51,7 @@ geo: Geographika
 resources: Werke
 persons: Personen
 
-Diese können per esbulk in eigene Indices geladen werden.
+Diese können per esbulk in eigene Indices geladen werden:
 ```
 cd ldj
 curl -XPUT http://localhost:9200/orga/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && cat orga/* | esbulk -server http://localhost:9200 -index orga -type schemaorg -id identifier; done
@@ -59,8 +61,10 @@ curl -XPUT http://localhost:9200/persons/ -d '{"mappings":{"schemaorg":{"date_de
 ```
 ### 3. Mappen und Einspielen der Titeldaten
 
-Tools : https://github.com/slub/slub-lod-elasticsearch-tools / processing / esmarc.py
-	https://github.com/miku/esbulk
+Tools:	
+* [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / processing / [esmarc.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/esmarc.py)
+* [esbulk](https://github.com/miku/esbulk)
+
 ```
 esmarc -server http://localhost:9200/swb-tit/mrc
 ```
@@ -75,7 +79,7 @@ curl -XPUT http://localhost:9200/resources/ -d '{"mappings":{"schemaorg":{"date_
 ### 4. Anreichern der verschiedenen Norm- und Titel-Indizes mit dem persistenten Identifier
 
 Tools: 
-* https://github.com/slub/slub-lod-elasticsearch-tools / enrichment / sameAs2id.py
+* [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / processing / [sameAs2id.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/enrichment/sameAs2id.py)
 
 Die "@id" und das "identifier" Feld beinhaltet einen persistenten Identifikator, welcher aus einer uuid4 und einem siphash erzeugt wird.
 Um Querverweise über diese zu ermöglichen, sollten die per sameAs enthaltenen Querverweise in den Indizes  abgeglichen werden.
@@ -86,10 +90,11 @@ for i in orga works geo persons resources; do sameAs2id.py -host localhost -port
 
 ### 5. Weitere Schritte:
 
-Tools: https://github.com/slub/slub-lod-elasticsearch-tools / processing / ldj2rdf.py
+#### N-Triples erzeugen:
+Tools: [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / processing / [ldj2rdf.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/ldj2rdf.py)
 
-ldj2rdf.py erstellt aus dem in den Indices gespeicherten JSON-LD RDF im N-Triple Format.
+[ldj2rdf.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/ldj2rdf.py) erstellt aus dem in den Indices gespeicherten JSON-LD RDF im N-Triple Format.
 
-GND für eigenen schnellen Zugriff im Elasticsearch halten und aktuell halten:
+#### GND für eigenen schnellen Zugriff im Elasticsearch halten und aktuell halten:
 
-luigi/update_gnd.py
+[luigi/update_gnd.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/luigi/update_gnd.py)
