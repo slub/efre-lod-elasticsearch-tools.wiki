@@ -91,7 +91,8 @@ for i in orga works geo persons resources; do sameAs2id.py -host localhost -port
 ### 5. Weitere Schritte:
 
 #### N-Triples erzeugen:
-Tools: [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / processing / [ldj2rdf.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/ldj2rdf.py)
+Tools: 
+* [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / processing / [ldj2rdf.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/ldj2rdf.py)
 
 [ldj2rdf.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/ldj2rdf.py) erstellt aus dem in den Indices gespeicherten JSON-LD RDF im N-Triple Format.
 
