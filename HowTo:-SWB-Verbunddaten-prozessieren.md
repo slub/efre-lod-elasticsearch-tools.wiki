@@ -19,7 +19,7 @@ Zuerst müssen die Indices vorbereitet werden.
 Es wird ein Rohdaten-Index für die Normdaten angelegt:
 ```
 curl -XPUT http://localhost:9200/swb-aut/ -d '{"mappings":{"'mrc'":{"date_detection":false}}}'
-curl -XPUT http://localhopst:9200/swb-aut/_settings -d '{"index.mapping.total_fields.limit":5000}'
+curl -XPUT http://localhost:9200/swb-aut/_settings -d '{"index.mapping.total_fields.limit":5000}'
 ```
 
 MARC21 hat teilweise mehr als die standardmäßig 1000 bei ElasticSearch voreingestellten Felder und die SWB-Daten sind zu inkonsistent als das die Zeitfelder-erkennung von Elasticsearch problemlos funktioniert.
