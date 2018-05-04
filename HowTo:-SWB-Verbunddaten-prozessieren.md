@@ -8,7 +8,7 @@ Vorraussetzungen:
 
 Tools: 	
 * https://github.com/slub/marc2jsonl
-* fix_mrc_id.py aus dem helperscripts-ordner der https://github.com/slub/slub-lod-elasticsearch-tools
+* https://github.com/slub/slub-lod-elasticsearch-tools / helperscripts / fix_mrc_id.py
 * https://github.com/miku/esbulk
 
 Marc2jsonl nutzt die xbib/marc Bibliothek um das MARC21 als line-delimited JSON zu serialisieren, dabei werden sämtliche Werte in Arrays gespeichert, auch die PPN. das Python-script fix_mrc_id.py
