@@ -59,7 +59,7 @@ curl -XPUT http://localhost:9200/persons/ -d '{"mappings":{"schemaorg":{"date_de
 ```
 ### 3. Mappen und Einspielen der Titeldaten
 
-Tools : esmarc.py aus dem processing-ordner der https://github.com/slub/slub-lod-elasticsearch-tools
+Tools : https://github.com/slub/slub-lod-elasticsearch-tools / processing / esmarc.py
 	https://github.com/miku/esbulk
 ```
 esmarc -server http://localhost:9200/swb-tit/mrc
@@ -86,7 +86,7 @@ for i in orga works geo persons resources; do sameAs2id.py -host localhost -port
 
 ### 5. Weitere Schritte:
 
-Tools: ldj2rdf.py aus dem processing-ordner der https://github.com/slub/slub-lod-elasticsearch-tools
+Tools: https://github.com/slub/slub-lod-elasticsearch-tools / processing / ldj2rdf.py
 
 ldj2rdf.py erstellt aus dem in den Indices gespeicherten JSON-LD RDF im N-Triple Format.
 
