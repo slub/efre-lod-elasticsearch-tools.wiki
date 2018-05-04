@@ -1,4 +1,4 @@
-__Vorraussetzungen:
+Vorraussetzungen:
 
 * ElasticSearch-Server
 * SWB-Verbunddaten (Norm- und Titeldaten) im binären MARC21 Format
@@ -6,9 +6,10 @@ __Vorraussetzungen:
 
 ## 1. Transformieren der MARC21 ins MarcXchange line-delimited JSON-Format und einspielen in Elasticsearch
 
-Tools: 	* https://github.com/slub/marc2jsonl
-	* fix_mrc_id.py aus dem helperscripts-ordner der https://github.com/slub/slub-lod-elasticsearch-tools
-	* https://github.com/miku/esbulk
+Tools: 	
+* https://github.com/slub/marc2jsonl
+* fix_mrc_id.py aus dem helperscripts-ordner der https://github.com/slub/slub-lod-elasticsearch-tools
+* https://github.com/miku/esbulk
 
 Marc2jsonl nutzt die xbib/marc Bibliothek um das MARC21 als line-delimited JSON zu serialisieren, dabei werden sämtliche Werte in Arrays gespeichert, auch die PPN. das Python-script fix_mrc_id.py
 speichert die PPN als einfachen Wert und nicht mehr in einem Array. Beide Tools arbeiten mit stdin/stdout.
