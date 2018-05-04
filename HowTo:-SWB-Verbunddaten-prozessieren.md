@@ -27,7 +27,7 @@ MARC21 hat teilweise mehr als die standardmäßig 1000 bei ElasticSearch voreing
 Dasselbe für die Titeldaten:
 ```
 curl -XPUT http://localhost:9200/swb-tit/ -d '{"mappings":{"'mrc'":{"date_detection":false}}}'
-curl -XPUT http://localhopst:9200/swb-tit/_settings -d '{"index.mapping.total_fields.limit":5000}'
+curl -XPUT http://localhost:9200/swb-tit/_settings -d '{"index.mapping.total_fields.limit":5000}'
 ```
 Transformation der Marc21 Authority Rohdaten zu JSON und einspielen in ein Elasticsearch-Index. Als id-feld wird die PPN gewählt.
 ```
