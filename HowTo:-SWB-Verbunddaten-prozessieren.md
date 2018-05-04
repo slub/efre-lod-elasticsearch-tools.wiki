@@ -4,7 +4,7 @@ Vorraussetzungen:
 * SWB-Verbunddaten (Norm- und Titeldaten) im binären MARC21 Format
 
 
-### 1. Transformieren der MARC21 ins MarcXchange line-delimited JSON-Format und einspielen in Elasticsearch
+### 1. Transformieren der MARC21-Binärdaten ins MarcXchange line-delimited JSON-Format und Einspielen in Elasticsearch
 
 Tools: 	
 * [marc2jsonl](https://github.com/slub/marc2jsonl)
