@@ -4,7 +4,7 @@ Vorraussetzungen:
 * SWB-Verbunddaten (Norm- und Titeldaten) im binären MARC21 Format
 
 
-## 1. Transformieren der MARC21 ins MarcXchange line-delimited JSON-Format und einspielen in Elasticsearch
+### 1. Transformieren der MARC21 ins MarcXchange line-delimited JSON-Format und einspielen in Elasticsearch
 
 Tools: 	
 * https://github.com/slub/marc2jsonl
@@ -36,7 +36,7 @@ marc2jsonl < swb-aut.mrc | fix_mrc_id.py | esbulk -server http://localhost:9200 
 marc2jsonl < swb-tit.mrc | fix_mrc_id.py | esbulk -server http://localhost:9200 -index swb-tit -type mrc -id 001 -w 8
 ```
 
-##2. Mappen und Einspielen der Normdaten
+### 2. Mappen und Einspielen der Normdaten
 
 Tools:	esmarc.py aus dem processing-ordner der https://github.com/slub/slub-lod-elasticsearch-tools
 	https://github.com/miku/esbulk
@@ -57,7 +57,7 @@ curl -XPUT http://localhost:9200/works/ -d '{"mappings":{"schemaorg":{"date_dete
 curl -XPUT http://localhost:9200/geo/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && cat geo/* | esbulk -server http://localhost:9200 -index geo -type schemaorg -id identifier; done
 curl -XPUT http://localhost:9200/persons/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && cat persons/* | esbulk -server http://localhost:9200 -index persons -type schemaorg -id identifier; done
 ```
-##3. Mappen und Einspielen der Titeldaten
+### 3. Mappen und Einspielen der Titeldaten
 
 Tools : esmarc.py aus dem processing-ordner der https://github.com/slub/slub-lod-elasticsearch-tools
 	https://github.com/miku/esbulk
@@ -72,7 +72,7 @@ cd ldj
 curl -XPUT http://localhost:9200/resources/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && cat resources/* | esbulk -server http://localhost:9200 -index resources -type schemaorg -id identifier; done
 ```
 
-##4. Anreichern der verschiedenen Norm- und Titel-Indizes mit dem persistenten Identifier
+### 4. Anreichern der verschiedenen Norm- und Titel-Indizes mit dem persistenten Identifier
 
 Tools: 
 * https://github.com/slub/slub-lod-elasticsearch-tools / enrichment / sameAs2id.py
@@ -84,7 +84,7 @@ Um Querverweise über diese zu ermöglichen, sollten die per sameAs enthaltenen 
 for i in orga works geo persons resources; do sameAs2id.py -host localhost -port 9200 -index ${i} -type schemaorg;done
 ```
 
-##5. Weitere Schritte:
+### 5. Weitere Schritte:
 
 Tools: ldj2rdf.py aus dem processing-ordner der https://github.com/slub/slub-lod-elasticsearch-tools
 
