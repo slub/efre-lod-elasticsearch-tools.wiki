@@ -8,10 +8,10 @@ Vorraussetzungen:
 
 Tools: 	
 * [marc2jsonl](https://github.com/slub/marc2jsonl)
-* [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / helperscripts / [fix_mrc_id.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/helperscripts/fix_mrc_id.py)
+* [efre-lod-elasticsearch-tools](https://github.com/efre-lod/efre-lod-elasticsearch-tools) / helperscripts / [fix_mrc_id.py](https://github.com/efre-lod/efre-lod-elasticsearch-tools/blob/master/helperscripts/fix_mrc_id.py)
 * [esbulk](https://github.com/miku/esbulk)
 
-[marc2jsonl](https://github.com/slub/marc2jsonl) nutzt die [xbib/marc](https://github.com/xbib/marc) Bibliothek um das MARC21 als line-delimited JSON zu serialisieren, dabei werden sämtliche Werte in Arrays gespeichert, auch die PPN. das Python-script [fix_mrc_id.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/helperscripts/fix_mrc_id.py)
+[marc2jsonl](https://github.com/slub/marc2jsonl) nutzt die [xbib/marc](https://github.com/xbib/marc) Bibliothek um das MARC21 als line-delimited JSON zu serialisieren, dabei werden sämtliche Werte in Arrays gespeichert, auch die PPN. das Python-script [fix_mrc_id.py](https://github.com/efre-lod/efre-lod-elasticsearch-tools/blob/master/helperscripts/fix_mrc_id.py)
 speichert die PPN als einfachen Wert und nicht mehr in einem Array. Beide Tools arbeiten mit stdin/stdout.
 
 Zuerst müssen die Indices vorbereitet werden.
@@ -39,7 +39,7 @@ marc2jsonl < swb-tit.mrc | fix_mrc_id.py | esbulk -server http://localhost:9200 
 ### 2. Mappen und Einspielen der Normdaten
 
 Tools:	
-* [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / processing / [esmarc.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/esmarc.py)
+* [efre-lod-elasticsearch-tools](https://github.com/efre-lod/efre-lod-elasticsearch-tools) / processing / [esmarc.py](https://github.com/efre-lod/efre-lod-elasticsearch-tools/blob/master/processing/esmarc.py)
 * [esbulk](https://github.com/miku/esbulk)
 
 ```
@@ -62,7 +62,7 @@ curl -XPUT http://localhost:9200/persons/ -d '{"mappings":{"schemaorg":{"date_de
 ### 3. Mappen und Einspielen der Titeldaten
 
 Tools:	
-* [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / processing / [esmarc.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/esmarc.py)
+* [efre-lod-elasticsearch-tools](https://github.com/efre-lod/efre-lod-elasticsearch-tools) / processing / [esmarc.py](https://github.com/efre-lod/efre-lod-elasticsearch-tools/blob/master/processing/esmarc.py)
 * [esbulk](https://github.com/miku/esbulk)
 
 ```
@@ -92,10 +92,12 @@ for i in orga works geo persons resources; do sameAs2id.py -host localhost -port
 
 #### N-Triples erzeugen:
 Tools: 
-* [slub-lod-elasticsearch-tools](https://github.com/slub/slub-lod-elasticsearch-tools) / processing / [ldj2rdf.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/ldj2rdf.py)
+* [efre-lod-elasticsearch-tools](https://github.com/efre-lod/efre-lod-elasticsearch-tools) / processing / [ldj2rdf.py](https://github.com/efre-lod/efre-lod-elasticsearch-tools/blob/master/processing/ldj2rdf.py)
 
-[ldj2rdf.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/processing/ldj2rdf.py) erstellt aus dem in den Indices gespeicherten JSON-LD RDF im N-Triple Format.
+[ldj2rdf.py](https://github.com/efre-lod/efre-lod-elasticsearch-tools/blob/master/processing/ldj2rdf.py) erstellt aus dem in den Indices gespeicherten JSON-LD RDF im N-Triple Format.
 
-#### GND für eigenen schnellen Zugriff im Elasticsearch halten und aktuell halten:
+#### GND und Entityfacts für eigenen schnellen Zugriff im Elasticsearch halten und aktuell halten:
 
-[luigi/update_gnd.py](https://github.com/slub/slub-lod-elasticsearch-tools/blob/master/luigi/update_gnd.py)
+[luigi/update_gnd.py](https://github.com/efre-lod/efre-lod-elasticsearch-tools/blob/master/luigi/update_gnd.py)
+
+[luigi/update_ef.py](https://github.com/efre-lod/efre-lod-elasticsearch-tools/blob/master/luigi/update_ef.py)
