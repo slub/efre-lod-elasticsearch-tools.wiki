@@ -1,1 +1,1 @@
-Welcome to the slub-lod-elasticsearch-tools wiki!
+Welcome to the efre-lod-elasticsearch-tools wiki!
