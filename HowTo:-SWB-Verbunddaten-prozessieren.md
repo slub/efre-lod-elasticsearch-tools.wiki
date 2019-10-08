@@ -18,16 +18,16 @@ Zuerst müssen die Indices vorbereitet werden.
 
 Es wird ein Rohdaten-Index für die Normdaten angelegt:
 ```
-curl -XPUT http://localhost:9200/swb-aut/ -d '{"mappings":{"'mrc'":{"date_detection":false}}}'
-curl -XPUT http://localhost:9200/swb-aut/_settings -d '{"index.mapping.total_fields.limit":5000}'
+curl -XPUT http://localhost:9200/swb-aut/ -d '{"mappings":{"'mrc'":{"date_detection":false}}}' -H "Content-Type: application/json" 
+curl -XPUT http://localhost:9200/swb-aut/_settings -d '{"index.mapping.total_fields.limit":5000}' -H "Content-Type: application/json" 
 ```
 
 MARC21 hat teilweise mehr als die standardmäßig 1000 bei ElasticSearch voreingestellten Felder und die SWB-Daten sind zu inkonsistent als das die Zeitfelder-erkennung von Elasticsearch problemlos funktioniert.
 
 Dasselbe für die Titeldaten:
 ```
-curl -XPUT http://localhost:9200/swb-tit/ -d '{"mappings":{"'mrc'":{"date_detection":false}}}'
-curl -XPUT http://localhost:9200/swb-tit/_settings -d '{"index.mapping.total_fields.limit":5000}'
+curl -XPUT http://localhost:9200/swb-tit/ -d '{"mappings":{"'mrc'":{"date_detection":false}}}' -H "Content-Type: application/json" 
+curl -XPUT http://localhost:9200/swb-tit/_settings -d '{"index.mapping.total_fields.limit":5000}' -H "Content-Type: application/json" 
 ```
 Transformation der Marc21 Authority Rohdaten zu JSON und einspielen in ein Elasticsearch-Index. Als id-feld wird die PPN gewählt.
 ```
@@ -55,9 +55,9 @@ Diese können per esbulk in eigene Indices geladen werden:
 ```
 cd ldj
 curl -XPUT http://localhost:9200/orga/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && cat orga/* | esbulk -server http://localhost:9200 -index orga -type schemaorg -id identifier; done
-curl -XPUT http://localhost:9200/works/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && cat works/* | esbulk -server http://localhost:9200 -index works -type schemaorg -id identifier; done
-curl -XPUT http://localhost:9200/geo/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && cat geo/* | esbulk -server http://localhost:9200 -index geo -type schemaorg -id identifier; done
-curl -XPUT http://localhost:9200/persons/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && cat persons/* | esbulk -server http://localhost:9200 -index persons -type schemaorg -id identifier; done
+curl -XPUT http://localhost:9200/works/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' -H "Content-Type: application/json" && cat works/* | esbulk -server http://localhost:9200 -index works -type schemaorg -id identifier; done
+curl -XPUT http://localhost:9200/geo/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && -H "Content-Type: application/json" cat geo/* | esbulk -server http://localhost:9200 -index geo -type schemaorg -id identifier; done
+curl -XPUT http://localhost:9200/persons/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' -H "Content-Type: application/json" && cat persons/* | esbulk -server http://localhost:9200 -index persons -type schemaorg -id identifier; done
 ```
 ### 3. Mappen und Einspielen der Titeldaten
 
@@ -73,7 +73,7 @@ Erstellt ebenso 4 Ordner, allerdings sind die Dateien im orga/geo/persons Ordner
 Diese können per esbulk in einen eigenen Index geladen werden
 ```
 cd ldj
-curl -XPUT http://localhost:9200/resources/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' && cat resources/* | esbulk -server http://localhost:9200 -index resources -type schemaorg -id identifier; done
+curl -XPUT http://localhost:9200/resources/ -d '{"mappings":{"schemaorg":{"date_detection":false}}}' -H "Content-Type: application/json"  && cat resources/* | esbulk -server http://localhost:9200 -index resources -type schemaorg -id identifier; done
 ```
 
 ### 4. Anreichern der verschiedenen Norm- und Titel-Indizes mit dem persistenten Identifier
